@@ -1,0 +1,56 @@
+[project]
+name = "gsod"
+version = "1.0.0"
+description = "GSOD: Grid Shuffling for Object Detection - targeted transfer attack on object detectors"
+readme = "README.md"
+license = { file = "LICENSE.txt" }
+requires-python = ">=3.11, <3.12"
+dependencies = [
+    # mmdetection is a workspace member without declared dependencies:
+    # its runtime requirements (requirements/runtime.txt) are listed here.
+    "torch==2.1.0",
+    "torchvision==0.16.0",
+    "mmcv==2.1.0",
+    "mmdet",
+    "mmengine>=0.10.7,<0.11",
+    "mmpretrain==1.2.0",       # ConvNeXt backbone of the Mask R-CNN ConvNeXt-T victim
+    "numpy==1.26.4",
+    "pillow>=11.3.0",
+    "pycocotools>=2.0.10",
+    "scipy>=1.16.2",
+    "shapely>=2.1.2",
+    "six>=1.17.0",
+    "terminaltables>=3.1.10",
+    "matplotlib",
+    "tqdm>=4.67.1",
+    "setuptools>=80.9.0",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["gsod"]
+
+# PyTorch 2.1 built for CUDA 12.1
+[[tool.uv.index]]
+name = "pytorch-cu121"
+url = "https://download.pytorch.org/whl/cu121"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu121" }]
+torchvision = [{ index = "pytorch-cu121" }]
+mmdet = { workspace = true }
+
+# MMDetection v3.3.0, cloned by scripts/setup_mmdetection.sh, installed editable
+[tool.uv.workspace]
+members = ["mmdetection"]
+
+[tool.uv]
+# prebuilt mmcv 2.1.0 wheels for torch 2.1 / CUDA 12.1
+find-links = ["https://download.openmmlab.com/mmcv/dist/cu121/torch2.1/index.html"]
+
+[dependency-groups]
+dev = ["pytest"]

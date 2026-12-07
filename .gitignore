@@ -1,0 +1,18 @@
+# third-party code and large files
+mmdetection/
+checkpoints/
+data/
+results/
+*.pth
+*.pkl
+*.npz
+
+# environment
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+
+# internal validation against the research code (not published)
+validation/
+slurm_logs/
